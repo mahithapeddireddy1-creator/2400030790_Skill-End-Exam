@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reusable Form Hook Example</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel (to support JSX in browser) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    form {
+      margin-bottom: 40px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      width: 300px;
+    }
+    input {
+      margin: 6px 0;
+      width: 95%;
+      padding: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function useForm(initialValues, onSubmit) {
+      const [values, setValues] = React.useState(initialValues);
+
+      const handleChange = (e) => {
+        const { name, value } = e.target;
+        console.log(`Input Changed → ${name}: ${value}`);
+        setValues({ ...values, [name]: value });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log("Form Submitted:", values);
+        onSubmit(values);
+      };
+
+      return { values, handleChange, handleSubmit };
+    }
+    function LoginForm() {
+      const { values, handleChange, handleSubmit } = useForm(
+        { username: "", password: "" },
+        (data) => console.log("Login Form Data:", data)
+      );
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <h2>Login Form</h2>
+
+          <input
+            name="username"
+            placeholder="Username"
+            value={values.username}
+            onChange={handleChange}
+          />
+
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            value={values.password}
+            onChange={handleChange}
+          />
+
+          <button type="submit">Login</button>
+        </form>
+      );
+    }
+    function RegisterForm() {
+      const { values, handleChange, handleSubmit } = useForm(
+        { name: "", email: "", age: "" },
+        (data) => console.log("Register Form Data:", data)
+      );
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <h2>Registration Form</h2>
+
+          <input
+            name="name"
+            placeholder="Name"
+            value={values.name}
+            onChange={handleChange}
+          />
+
+          <input
+            name="email"
+            placeholder="Email"
+            value={values.email}
+            onChange={handleChange}
+          />
+
+          <input
+            name="age"
+            placeholder="Age"
+            value={values.age}
+            onChange={handleChange}
+          />
+
+          <button type="submit">Register</button>
+        </form>
+      );
+    }
+    function App() {
+      return (
+        <div>
+          <LoginForm />
+          <hr />
+          <RegisterForm />
+        </div>
+      );
+    }
+
+    // Render to DOM
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+
+  </script>
+</body>
+</html>
